@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Season — Dua Lipa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@700;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html { min-height: 100%; background: repeating-linear-gradient(120deg, transparent 0 8px, #8e191706 8px 9px), radial-gradient(ellipse at 0% 48%, #d16357aa, transparent 45%), radial-gradient(ellipse at 96% 87%, #f6b674b0, transparent 45%), #f6eee3; }
+  body { margin: 0 auto; max-width: 1440px; padding: 0 clamp(20px, 4vw, 60px); background: transparent; color: #191412; font: 16px system-ui, sans-serif; }
+  header, footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+  header { border-bottom: 1px solid; }
+  header { flex-wrap: wrap; }
+  .themes { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid currentColor; border-radius: 20px; }
+  .themes button { border: 0; border-radius: 999px; padding: 8px 14px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+  .themes button[aria-pressed="true"] { background: #191412; color: #fff5eb; }
+  .themes button[aria-busy="true"] { cursor: progress; text-decoration: underline dotted; }
+  .theme-guide {
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+    background: #fae45b; color: #211511; border: 1px solid #211511;
+    font-size: 14px; font-weight: 800; line-height: 1.2;
+  }
+  @media (max-width: 760px) {
+    .theme-guide { order: 1; }
+    .theme-guide span { display: none; }
+    .themes { order: 2; flex-basis: 100%; }
+    .theme-status { order: 3; }
+  }
+  .theme-status:empty { display: none; }
+  .theme-status { flex-basis: 100%; margin: 0; font-size: 13px; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  small, .eyebrow { font: 12px monospace; letter-spacing: .09em; text-transform: uppercase; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: center; padding: 32px 0; }
+  img { width: 100%; display: block; background: #4e171a; aspect-ratio: 1; object-fit: cover; }
+  h1 { font: bold clamp(38px, 7vw, 106px)/.83 Georgia, serif; letter-spacing: -.07em; margin: 12px 0 22px; }
+  .eyebrow { color: #990817; }
+  .video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 250px; border: 0; background: #241514; }
+  .video-link {
+    display: grid; place-items: center; padding: 12px; text-decoration: none;
+    background: linear-gradient(transparent, #150907cc), url("https://i.ytimg.com/vi/ZjBZ8MUnB0E/hq720.jpg") center / cover, #532328;
+  }
+  .video-link span { padding: 12px 18px; border-radius: 999px; background: #1b1010; color: white; font-weight: 700; }
+  .video-link:hover span { background: #a31a24; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  a { color: inherit; }
+  nav a { padding: 10px 14px; border: 1px solid; text-decoration: none; font-weight: 600; }
+  nav a:hover, nav a:focus-visible { background: #990817; color: white; }
+  footer { border-top: 1px solid; flex-wrap: wrap; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } h1 { font-size: clamp(52px, 13vw, 96px); } .video { max-height: none; } }
+
+  html[data-theme="after-hours"] {
+    min-height: 100%;
+    color-scheme: dark;
+    background:
+      radial-gradient(ellipse at 74% 28%, #351298 0%, transparent 55%),
+      radial-gradient(ellipse at 4% 75%, #831775 0%, transparent 48%),
+      #110921;
+  }
+  [data-theme="after-hours"] body { background: transparent; color: #f8efff; }
+  [data-theme="after-hours"] header,
+  [data-theme="after-hours"] footer { border-color: #e1beff60; }
+  [data-theme="after-hours"] .themes button[aria-pressed="true"] { background: #ecbaff; color: #2c103e; }
+  [data-theme="after-hours"] main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(26px, 6vw, 86px);
+    padding: clamp(52px, 8vw, 110px) 0;
+  }
+  [data-theme="after-hours"] section { grid-area: 1 / 1; }
+  [data-theme="after-hours"] .cover {
+    grid-area: 1 / 2;
+    display: block;
+    padding: clamp(8px, 1.5vw, 20px);
+    border: 1px solid #e1beff80;
+    background: #170d30b0;
+    box-shadow: 0 30px 70px #080413a0;
+  }
+  [data-theme="after-hours"] .cover img { background: #271047; }
+  [data-theme="after-hours"] .eyebrow { color: #ecbaff; }
+  [data-theme="after-hours"] h1 {
+    font: 900 clamp(38px, 8vw, 110px)/.81 "Arial Black", system-ui, sans-serif;
+    letter-spacing: -.09em;
+    margin: 16px 0 28px;
+  }
+  [data-theme="after-hours"] .video { border: 1px solid #e1beff80; border-radius: 12px; background-color: #180d30; }
+  [data-theme="after-hours"] nav a { border-radius: 999px; border-color: #e1beff80; }
+  [data-theme="after-hours"] nav a:hover,
+  [data-theme="after-hours"] nav a:focus-visible { background: #ecbaff; color: #2c103e; }
+  @media (max-width: 760px) {
+    [data-theme="after-hours"] main { grid-template-columns: 1fr; padding: 32px 0; }
+    [data-theme="after-hours"] .cover, [data-theme="after-hours"] section { grid-area: auto; }
+    [data-theme="after-hours"] h1 { font-size: clamp(40px, 11vw, 84px); }
+  }
+
+  /* Marquee: a widescreen poster with the title over the video still. */
+  [data-theme="marquee"] body { background: #180906; color: #fff1d8; }
+  [data-theme="marquee"] { background: #180906; }
+  [data-theme="marquee"] .themes button[aria-pressed="true"] { background: #ffb344; color: #180906; }
+  [data-theme="marquee"] main {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    margin: 24px 0;
+    padding: clamp(32px, 7vw, 96px);
+    background: #431510;
+  }
+  [data-theme="marquee"] .cover { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  [data-theme="marquee"] .cover img { height: 100%; aspect-ratio: auto; object-position: center; }
+  [data-theme="marquee"] .cover::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, #1b0806 0%, #1b0806d9 44%, #1b080628 100%);
+  }
+  [data-theme="marquee"] .eyebrow { color: #ffd284; }
+  [data-theme="marquee"] h1 {
+    font: bold clamp(43px, 8.5vw, 124px)/.82 Impact, "Arial Narrow", sans-serif;
+    letter-spacing: -.025em;
+    color: #ffd284;
+  }
+  [data-theme="marquee"] .video { width: min(100%, 400px); border: 1px solid #ffd284; }
+  [data-theme="marquee"] nav a { background: #1b0806; }
+
+  /* Zine: stacked, rotated artwork on a cobalt and acid-yellow grid. */
+  [data-theme="zine"] {
+    background: repeating-linear-gradient(90deg, #202bb0 0 31px, #2834bb 31px 32px);
+  }
+  [data-theme="zine"] body { background: transparent; color: #fff9da; }
+  [data-theme="zine"] .themes button[aria-pressed="true"] { background: #f2ff55; color: #151761; }
+  [data-theme="zine"] main { display: block; max-width: 920px; margin: auto; padding: 46px 0; }
+  [data-theme="zine"] .cover {
+    display: block; position: relative; z-index: 1; width: min(46%, 300px); margin: 0 8% -26px auto;
+    transform: rotate(7deg); background: #fff9da; padding: 9px; box-shadow: 10px 10px #151761;
+  }
+  [data-theme="zine"] .cover img { aspect-ratio: 4 / 3; }
+  [data-theme="zine"] section { background: #f2ff55; color: #151761; padding: clamp(24px, 5vw, 56px); }
+  [data-theme="zine"] .eyebrow { color: #151761; }
+  [data-theme="zine"] h1 { font: 900 clamp(42px, 9vw, 108px)/.83 system-ui, sans-serif; letter-spacing: -.095em; }
+  [data-theme="zine"] h1 br { display: none; }
+  [data-theme="zine"] h1 span { display: inline-block; }
+  [data-theme="zine"] .video { width: min(100%, 440px); border: 3px solid; box-shadow: 6px 6px #151761; }
+  [data-theme="zine"] nav a { border: 2px solid; box-shadow: 3px 3px #151761; }
+  [data-theme="zine"] nav a:hover, [data-theme="zine"] nav a:focus-visible { background: #151761; color: #fff9da; }
+
+  /* Gallery: a centered film poster framed by a spotlight and curved lines. */
+  [data-theme="gallery"] {
+    background:
+      radial-gradient(ellipse at 50% 10%, #e9f5df 0%, #b3dbc7bb 35%, transparent 65%),
+      repeating-radial-gradient(ellipse at 50% -5%, transparent 0 66px, #c1eee72b 67px 68px, transparent 69px 86px),
+      linear-gradient(150deg, #284e45, #174646 58%, #102e38);
+  }
+  [data-theme="gallery"] body { background: transparent; color: #f4faf5; }
+  [data-theme="gallery"] .themes button[aria-pressed="true"] { background: #183b39; color: #f4faf5; }
+  [data-theme="gallery"] main { display: flex; flex-direction: column; gap: 30px; text-align: center; padding: 44px 0; }
+  [data-theme="gallery"] .cover {
+    display: block; width: min(80vw, 390px); padding: 9px;
+    border: 1px solid #d6efe0; border-radius: 8px; background: #edf5ed;
+    box-shadow: 0 20px 60px #082720a0;
+  }
+  [data-theme="gallery"] .cover img { aspect-ratio: 16 / 9; border-radius: 3px; }
+  [data-theme="gallery"] section { width: min(100%, 700px); }
+  [data-theme="gallery"] .eyebrow { color: inherit; }
+  [data-theme="gallery"] section { background: #102f2ce6; padding: clamp(16px, 4vw, 36px); border: 1px solid #bde9d27a; }
+  [data-theme="gallery"] header { color: #122c29; }
+  [data-theme="gallery"] h1 { font: italic 400 clamp(34px, 7vw, 92px)/1 Georgia, serif; letter-spacing: -.06em; text-transform: lowercase; }
+  [data-theme="gallery"] h1 br { display: none; }
+  [data-theme="gallery"] .video { width: min(100%, 400px); margin-inline: auto; border-radius: 4px; }
+  [data-theme="gallery"] nav { justify-content: center; }
+  [data-theme="gallery"] nav a { border-width: 0 0 1px; }
+  [data-theme="gallery"] nav a:hover, [data-theme="gallery"] nav a:focus-visible { background: #183b39; color: #f4faf5; }
+  @media (max-width: 520px) {
+    [data-theme="marquee"] main { padding-inline: 16px; }
+    [data-theme="marquee"] .cover::after { background: #1b0806b8; }
+    [data-theme="zine"] .cover { margin-bottom: 0; }
+  }
+
+  /* Editorial is a front page. The masthead sits above the photograph. */
+  html:not([data-theme]), html[data-theme="editorial"] {
+    background:
+      radial-gradient(circle, #4c0b0b30 0 .65px, transparent .85px) 0 0 / 5px 5px,
+      linear-gradient(112deg, #8c1423 0 24%, #b62232 24% 29%, #e6a16c 29% 30%, transparent 30%),
+      #f3d9b1;
+  }
+  :is(html:not([data-theme]), [data-theme="editorial"]) header,
+  :is(html:not([data-theme]), [data-theme="editorial"]) footer {
+    padding-inline: clamp(10px, 2vw, 24px);
+    background: #f4dfbc;
+  }
+  :is(html:not([data-theme]), [data-theme="editorial"]) main {
+    grid-template-areas: "title title" "cover film" "cover links";
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    column-gap: clamp(20px, 4vw, 60px);
+    row-gap: 12px;
+    align-items: start;
+    padding-top: 22px;
+  }
+  :is(html:not([data-theme]), [data-theme="editorial"]) section { display: contents; }
+  :is(html:not([data-theme]), [data-theme="editorial"]) .eyebrow { display: none; }
+  :is(html:not([data-theme]), [data-theme="editorial"]) h1 {
+    grid-area: title; margin: 0 0 10px; padding: 16px 12px 23px;
+    border-block: 4px double #f8cc97;
+    background: #821221;
+    color: #ffebc9; text-align: center;
+    font: 400 clamp(54px, 13vw, 190px)/.8 "Instrument Serif", "Times New Roman", serif;
+    letter-spacing: -.048em; text-transform: lowercase;
+  }
+  :is(html:not([data-theme]), [data-theme="editorial"]) h1 br { display: none; }
+  :is(html:not([data-theme]), [data-theme="editorial"]) .cover { grid-area: cover; }
+  :is(html:not([data-theme]), [data-theme="editorial"]) .cover img { aspect-ratio: 5 / 4; }
+  :is(html:not([data-theme]), [data-theme="editorial"]) .video { grid-area: film; max-height: none; }
+  :is(html:not([data-theme]), [data-theme="editorial"]) nav { grid-area: links; margin-top: 0; }
+
+  /* After Hours is a club flyer set in a darkroom. */
+  html[data-theme="after-hours"] {
+    background: repeating-linear-gradient(135deg, #aefc6810 0 1px, transparent 1px 8px), #111510;
+  }
+  [data-theme="after-hours"] body { color: #d9fbc2; }
+  [data-theme="after-hours"] header, [data-theme="after-hours"] footer { border-color: #d9fbc25c; }
+  [data-theme="after-hours"] .themes button[aria-pressed="true"] { background: #cbff62; color: #171d0e; }
+  [data-theme="after-hours"] .cover {
+    padding: 0; border: 0; border-radius: 50% 50% 2px 2px;
+    overflow: hidden; transform: rotate(-4deg);
+    box-shadow: 0 18px 44px #0008;
+  }
+  [data-theme="after-hours"] .cover img { aspect-ratio: 4 / 5; filter: grayscale(1) contrast(1.15); }
+  [data-theme="after-hours"] .eyebrow { color: #d9fbc2; font-family: "DM Mono", Consolas, monospace; }
+  [data-theme="after-hours"] h1 {
+    font: 900 clamp(48px, 8.8vw, 126px)/.74 "Barlow Condensed", Impact, sans-serif;
+    letter-spacing: .015em; color: #cbff62;
+  }
+  [data-theme="after-hours"] h1 span:last-child { color: transparent; -webkit-text-stroke: 1px #cbff62; }
+  [data-theme="after-hours"] .video { border-radius: 0; border-color: #d9fbc25c; max-width: 390px; }
+  [data-theme="after-hours"] nav a { border-radius: 0; border-color: #d9fbc25c; font-family: "DM Mono", Consolas, monospace; }
+  [data-theme="after-hours"] nav a:hover, [data-theme="after-hours"] nav a:focus-visible { background: #cbff62; color: #171d0e; }
+
+  /* Marquee keeps the film still as the surface. */
+  [data-theme="marquee"] h1 { font: 400 clamp(54px, 10vw, 140px)/.75 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; }
+  [data-theme="marquee"] main { min-height: min(700px, 82svh); display: grid; align-items: end; }
+  [data-theme="marquee"] .cover::after {
+    background: linear-gradient(0deg, #180906 1%, transparent 72%), linear-gradient(90deg, #180906c9, transparent 88%);
+  }
+  [data-theme="marquee"] .video { aspect-ratio: auto; width: max-content; max-width: 100%; background: transparent; }
+
+  /* Zine is a paste-up, with the live photograph breaking the color block. */
+  [data-theme="zine"] main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 0; max-width: none; align-items: start; }
+  [data-theme="zine"] .cover {
+    grid-column: 2; grid-row: 1; width: 92%; margin: 44px 0 0; transform: translateX(-6%) rotate(8deg);
+  }
+  [data-theme="zine"] section { grid-column: 1 / -1; grid-row: 1; padding-top: 36px; clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 98%); }
+  [data-theme="zine"] h1 {
+    font: 900 clamp(23px, 5.6vw, 88px)/.97 Unbounded, "Arial Black", sans-serif;
+    letter-spacing: -.07em; max-width: 52%;
+  }
+  [data-theme="zine"] h1 span { display: block; }
+  [data-theme="zine"] h1 span:last-child { transform: rotate(-4deg); margin-top: 10px; }
+  [data-theme="zine"] .video { margin-top: clamp(40px, 9vw, 118px); }
+  [data-theme="zine"] nav { margin-bottom: 14px; }
+
+  /* Gallery is a concert print spread with a wide image and a narrow caption. */
+  [data-theme="gallery"] {
+    background: repeating-linear-gradient(115deg, #e0f1ff0b 0 1px, transparent 1px 35px), #130f20;
+  }
+  [data-theme="gallery"] header { color: #f5ece6; }
+  [data-theme="gallery"] main {
+    display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 0;
+    align-items: stretch; text-align: left; padding-block: clamp(28px, 7vw, 90px);
+  }
+  [data-theme="gallery"] .cover { width: auto; border: 0; border-radius: 0; padding: 0; background: #272031; box-shadow: none; }
+  [data-theme="gallery"] .cover img { height: 100%; aspect-ratio: 1; object-position: 56% center; border-radius: 0; }
+  [data-theme="gallery"] section {
+    display: flex; flex-direction: column; justify-content: center;
+    width: auto; padding: clamp(18px, 3vw, 38px);
+    background: #e8d8c3; color: #2e172c; border: 0;
+  }
+  [data-theme="gallery"] h1 { font: italic 400 clamp(40px, 5.5vw, 94px)/.82 "Instrument Serif", Georgia, serif; letter-spacing: -.035em; }
+  [data-theme="gallery"] h1 br { display: initial; }
+  [data-theme="gallery"] .video { aspect-ratio: auto; width: fit-content; margin-inline: 0; background: #2e172c; border-radius: 0; }
+  [data-theme="gallery"] .video-link span { padding: 0; background: transparent; }
+  [data-theme="gallery"] nav { justify-content: start; }
+  [data-theme="gallery"] nav a { padding-inline: 4px; }
+  [data-theme="gallery"] .themes button[aria-pressed="true"] { background: #e8d8c3; color: #2e172c; }
+
+  @media (max-width: 760px) {
+    :is(html:not([data-theme]), [data-theme="editorial"]) main { grid-template-areas: "title" "cover" "film" "links"; grid-template-columns: 1fr; }
+    [data-theme="after-hours"] .cover { max-width: 420px; margin-inline: auto; width: 91%; }
+    [data-theme="after-hours"] h1 { font-size: clamp(55px, 15vw, 100px); }
+    [data-theme="zine"] main { grid-template-columns: 1fr; gap: 0; }
+    [data-theme="zine"] .cover { grid-area: 1 / 1; width: min(67%, 350px); justify-self: end; margin: 0 3% -16px 0; }
+    [data-theme="zine"] section { grid-area: 2 / 1; padding-top: 42px; }
+    [data-theme="zine"] h1 { max-width: 100%; font-size: clamp(24px, 8vw, 58px); }
+    [data-theme="zine"] .video { margin-top: 32px; }
+    [data-theme="gallery"] main { grid-template-columns: 1fr; }
+    [data-theme="gallery"] .cover img { aspect-ratio: 16 / 10; height: auto; }
+  }
+</style>
+<header>
+  <strong>DUA LIPA</strong>
+  <div class="themes" role="group" aria-labelledby="theme-guide">
+    <button type="button" data-theme-option="editorial" aria-pressed="true">Editorial</button>
+    <button type="button" data-theme-option="after-hours" aria-pressed="false">After Hours</button>
+    <button type="button" data-theme-option="marquee" aria-pressed="false">Marquee</button>
+    <button type="button" data-theme-option="zine" aria-pressed="false">Zine</button>
+    <button type="button" data-theme-option="gallery" aria-pressed="false">Gallery</button>
+  </div>
+  <strong class="theme-guide" id="theme-guide"><span aria-hidden="true">←</span> Click to switch themes</strong>
+  <p class="theme-status" role="status"></p>
+</header>
+<main>
+  <a class="cover" href="https://music.apple.com/us/album/training-seasons-over-ep/6805877220">
+    <img alt="Official Training Season’s Over EP artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/1d/86/2d1d8629-34d0-f8f6-ffe8-2eca20741d33/1200214922771.jpg/800x800bb.jpg">
+  </a>
+  <section aria-labelledby="title">
+    <div class="eyebrow">Dua Lipa · 15 February 2024</div>
+    <h1 id="title"><span>TRAINING</span><br> <span>SEASON</span></h1>
+    <a class="video video-link" href="https://www.youtube.com/watch?v=ZjBZ8MUnB0E"><span>▶ Watch official video</span></a>
+    <nav aria-label="Listen and watch">
+      <a href="https://open.spotify.com/track/2UrKwpJwcoOlYZpooWD1hY">Spotify ↗</a>
+      <a href="https://music.apple.com/us/album/training-season-single/1727526670">Apple Music ↗</a>
+      <a href="https://www.youtube.com/watch?v=ZjBZ8MUnB0E">YouTube ↗</a>
+    </nav>
+  </section>
+</main>
+<footer><span><strong>Credits</strong> · Dua Lipa, performer · Kevin Parker, producer</span><small id="art-credit">Artwork via Apple Music</small></footer>
+<script>
+  const buttons = document.querySelectorAll("[data-theme-option]");
+  const cover = document.querySelector(".cover");
+  const credit = document.querySelector("#art-credit");
+  const status = document.querySelector(".theme-status");
+  const video = document.querySelector(".video-link");
+  if (["https:", "http:"].includes(location.protocol)) {
+    video.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.className = "video";
+      player.title = "Dua Lipa — Training Season official music video";
+      player.src = "https://www.youtube-nocookie.com/embed/ZjBZ8MUnB0E?autoplay=1";
+      player.allow = "autoplay; encrypted-media; picture-in-picture";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      video.replaceWith(player);
+      player.focus();
+    });
+  }
+  const initialImage = cover.querySelector("img");
+  const original = { href: cover.href, src: initialImage.src, alt: initialImage.alt };
+  const london = {
+    href: "https://www.youtube.com/watch?v=nKOecvbrAKw",
+    src: "https://i.ytimg.com/vi/nKOecvbrAKw/hq720.jpg",
+    alt: "Dua Lipa in the official Training Season London Sessions video",
+    credit: "London Sessions image via Dua Lipa on YouTube"
+  };
+  const artwork = {
+    editorial: original,
+    "after-hours": london,
+    marquee: {
+      href: "https://www.youtube.com/watch?v=ZjBZ8MUnB0E",
+      src: "https://i.ytimg.com/vi/ZjBZ8MUnB0E/hq720.jpg",
+      alt: "Still from the official Training Season music video",
+      credit: "Video still via Dua Lipa on YouTube"
+    },
+    zine: {
+      href: "https://www.youtube.com/watch?v=duW0dqdB4mw",
+      src: "https://i.ytimg.com/vi/duW0dqdB4mw/hq720.jpg",
+      alt: "Dua Lipa performing Training Season at the 2024 BRIT Awards",
+      credit: "BRIT Awards performance image via Dua Lipa on YouTube"
+    },
+    gallery: {
+      href: "https://www.youtube.com/watch?v=3DcoC8p9az8",
+      src: "https://i.ytimg.com/vi/3DcoC8p9az8/hq720.jpg",
+      alt: "Dua Lipa performing Training Season at the Royal Albert Hall",
+      credit: "Royal Albert Hall performance image via Dua Lipa on YouTube"
+    }
+  };
+
+  let selectedTheme = "editorial";
+  let requestNumber = 0;
+
+  async function loadArtwork(art) {
+    const photo = new Image();
+    photo.alt = art.alt;
+    photo.src = art.src;
+    await photo.decode();
+    return photo;
+  }
+
+  async function selectTheme(theme) {
+    const request = ++requestNumber;
+    for (const button of buttons) {
+      button.removeAttribute("aria-busy");
+      if (theme !== selectedTheme && button.dataset.themeOption === theme) {
+        button.setAttribute("aria-busy", "true");
+      }
+    }
+    status.textContent = "";
+    if (theme === selectedTheme) return;
+
+    let art = artwork[theme];
+    let photo;
+    for (const candidate of [art, artwork.marquee, original]) {
+      try {
+        photo = await loadArtwork(candidate);
+        art = candidate;
+        break;
+      } catch {
+        if (request !== requestNumber) return;
+      }
+    }
+    if (request !== requestNumber) return;
+    if (!photo) {
+      for (const button of buttons) button.removeAttribute("aria-busy");
+      status.textContent = "Artwork couldn’t load. Try the theme again.";
+      return;
+    }
+
+    selectedTheme = theme;
+    document.documentElement.dataset.theme = theme;
+    for (const button of buttons) {
+      button.removeAttribute("aria-busy");
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === theme));
+    }
+    if (theme === "marquee") {
+      cover.removeAttribute("href");
+    } else {
+      cover.href = art.href;
+    }
+    cover.querySelector("img").replaceWith(photo);
+    credit.textContent = art.credit ?? "Artwork via Apple Music";
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => selectTheme(button.dataset.themeOption));
+  }
+</script>
+</html>
