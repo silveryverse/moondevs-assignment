@@ -1,0 +1,5 @@
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+  <yt:channelId>demo</yt:channelId>
+  <entry><yt:videoId>demoNew0002</yt:videoId><title>Lighting &amp; shadows</title><published>2026-01-02T12:00:00Z</published></entry>
+  <entry><yt:videoId>demoOld0001</yt:videoId><title>Trailer edited</title><published>2026-01-01T12:00:00Z</published></entry>
+</feed>
